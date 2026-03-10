@@ -1,0 +1,80 @@
+name:          sdl3-ttf
+version:       2.1.3
+synopsis:      Bindings to SDL3_ttf.
+description:   Haskell bindings to SDL3_ttf C++ library <https://github.com/libsdl-org/SDL_ttf>.
+bug-reports:   https://github.com/Ecialo/sdl3-ttf/issues
+license:       BSD3
+license-file:  LICENSE
+maintainer:    Aleksandr Tortsev <ecialo@yandex.ru>
+author:        Aleksandr Tortsev <ecialo@yandex.ru>
+category:      Font, Foreign binding, Graphics
+build-type:    Simple
+cabal-version: >=1.10
+tested-with:   GHC ==8.0.2 || ==8.2.2 || ==8.4.4 || ==8.6.5 || ==8.8.4 || ==8.10.7 || ==9.0.2 || ==9.2.3 || ==9.4
+
+source-repository head
+  type:     git
+  location: https://github.com/Ecialo/sdl3-ttf
+
+flag pkgconfig
+  description: Use pkgconfig to find SDL3_ttf
+  manual:      True
+  default:     True
+
+library
+  ghc-options: -Wall
+
+  exposed-modules:
+    SDL3.Font,
+    SDL3.Font.Text,
+    SDL3.Font.GPU,
+    SDL3.Raw.Font
+
+  other-modules:
+    SDL3.Raw.Helper
+
+  hs-source-dirs:
+    src
+
+  if flag(pkgconfig)
+    pkgconfig-depends: sdl3, sdl3-ttf
+  else
+    extra-libraries: SDL3_ttf
+
+  c-sources:
+    cbits/helpers.c
+
+  build-depends:
+    base             >= 4.9 && < 5,
+    bytestring       >= 0.10.4.0,
+    sdl3,
+    template-haskell,
+    text             >= 1.1.0.0 && < 2 || >= 2.0.1,
+    th-abstraction   >= 0.4.0.0,
+    transformers     >= 0.4
+
+  default-language:
+    Haskell2010
+
+  if os(windows)
+    cpp-options: -D_SDL_main_h -DSDL_main_h_
+
+flag example
+  description: Build the example executable
+  default:     False
+
+executable sdl3-ttf-example
+  ghc-options: -Wall
+  hs-source-dirs: example
+  main-is: Example.hs
+  default-language: Haskell2010
+
+  if flag(example)
+    build-depends:
+      base,
+      sdl3,
+      sdl3-ttf
+  else
+    buildable: False
+
+  -- Run from the project root so relative paths like assets/ resolve correctly

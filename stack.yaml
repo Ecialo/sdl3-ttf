@@ -1,0 +1,4 @@
+snapshot: nightly-2025-08-12
+extra-deps:
+  - git: https://github.com/klukaszek/sdl3-hs.git
+    commit: ee3010adbfb8018552a24474a95a00ca667d3d95
